@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingo Master Board - Manual Mode</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div id="top-row-container">
+            <div id="game-picker-container">
+                <div id="preview-card"></div>
+                <select id="pattern-select">
+                    <option value="none">Select Game Pattern</option>
+                    <option value="any-bingo">Any Bingo (Standard)</option>
+                    <option value="pattern-n">The Letter N / Z</option>
+                    <option value="pattern-t">The Letter T (Any Way)</option>
+                    <option value="pattern-l">The Letter L (Any Way)</option>
+                    <option value="picture-frame">The Picture Frame</option>
+                    <option value="full-house">Full House</option>
+                    <option value="large-x">The Large X</option>
+                    <option value="postage-stamp">Postage Stamp</option>
+                </select>
+            </div>
+
+            <div id="display-container">
+                <span id="instruction-text">LAST NUMBER CLICKED</span>
+                <span id="current-letter">READY</span>
+                <div id="current-number">--</div>
+            </div>
+        </div>
+
+        <div id="bingo-grid"></div>
+
+        <div class="controls">
+            <button id="mute-btn">Sound: ON</button>
+            <button id="reset-btn">Reset Master Board</button>
+        </div>
+    </div>
+
+    <script src="patterns.js"></script>
+    <script src="manual-logic.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+:root {
+    --primary: #2c3e50;
+    --accent: #e74c3c;
+    --highlight: #27ae60;
+    --light: #d1d8e0;
+    --dark: #34495e;
+    --border-radius: 24px;
+    --grid-width: min(85vw, 1500px); 
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--light);
+    background-image: url('background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* --- Main Layout --- */
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+    max-width: var(--grid-width);
+}
+
+#top-row-container {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+    gap: 24px;
+}
+
+/* --- Top Two Boxes (Pattern Picker & Display) --- */
+#game-picker-container, 
+#display-container {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 35px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#preview-card {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: 34px repeat(5, 1fr);
+    gap: 4px;
+    width: 220px;
+    height: 260px;
+    background: #bdc3c7;
+    padding: 4px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.p-header {
+    background: var(--dark);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.p-cell { background: white; transition: background 0.3s; }
+.p-cell.active { background: var(--accent); }
+.p-cell.free-space {
+    background: #f8f9fa;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+}
+
+#pattern-select {
+    width: 85%;
+    padding: 14px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+    cursor: pointer;
+}
+
+/* --- Last Number Display --- */
+#display-container {
+    border: 6px solid var(--primary);
+}
+
+#instruction-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #7f8c8d;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+#current-letter {
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 10px;
+    line-height: 1;
+}
+
+#current-number {
+    font-size: 11rem;
+    font-weight: 800;
+    margin: 10px 0 0 0;
+    color: var(--primary);
+    line-height: 1;
+}
+
+/* --- 15x5 Interactive Grid --- */
+#bingo-grid {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 10px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.cell {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e0e0e0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #7f8c8d;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cell:hover {
+    background-color: #f1f1f1;
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.cell.called {
+    background-color: var(--highlight) !important;
+    color: white !important;
+    border-color: var(--highlight);
+    transform: scale(1.06);
+    animation: flash-green 0.5s ease-in-out 3;
+}
+
+@keyframes flash-green {
+    0%, 100% { background-color: var(--highlight); }
+    50% { background-color: #7bed9f; }
+}
+
+/* --- Controls & Buttons --- */
+.controls {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+}
+
+.controls button {
+    padding: 20px 50px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    transition: background 0.2s, transform 0.1s;
+}
+
+.controls button:hover {
+    transform: translateY(-2px);
+}
+
+#mute-btn {
+    background: var(--highlight);
+}
+
+#mute-btn.muted {
+    background: #7f8c8d;
+}
+
+#reset-btn {
+    background: var(--dark);
+}
+
+#reset-btn:hover {
+    background: var(--accent);
+}

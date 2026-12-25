@@ -27,7 +27,15 @@ const PATTERNS = {
     'picture-frame': [[0,1,2,3,4, 5,9, 10,14, 15,19, 20,21,22,23,24]],
     'full-house': [[...Array(25).keys()]],
     'large-x': [[0,6,12,18,24, 4,8,16,20]],
-    'postage-stamp': [[0,1,5,6], [3,4,8,9], [15,16,20,21], [18,19,23,24]]
+    'postage-stamp': [[0,1,5,6], [3,4,8,9], [15,16,20,21], [18,19,23,24]],
+    'double-postage-stamp': [
+        [0,1,5,6, 3,4,8,9],       // Top-Left & Top-Right
+        [0,1,5,6, 15,16,20,21],   // Top-Left & Bottom-Left
+        [0,1,5,6, 18,19,23,24],   // Top-Left & Bottom-Right
+        [3,4,8,9, 15,16,20,21],   // Top-Right & Bottom-Left
+        [3,4,8,9, 18,19,23,24],   // Top-Right & Bottom-Right
+        [15,16,20,21, 18,19,23,24] // Bottom-Left & Bottom-Right
+    ]
 };
 
 function createPreviewCard() {

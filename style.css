@@ -139,7 +139,7 @@ body {
 /* --- 15x5 Interactive Grid --- */
 #bingo-grid {
     display: grid;
-    grid-template-columns: repeat(15, 1fr);
+    grid-template-columns: repeat(16, 1fr); /* 1 letter column + 15 number columns */
     gap: 10px;
     width: 100%;
     background: rgba(255, 255, 255, 0.96);
@@ -147,7 +147,19 @@ body {
     border-radius: var(--border-radius);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
-
+/* Add this new style right below .cell */
+.row-header {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    color: white;
+    font-size: 2rem;
+    font-weight: 900;
+    border-radius: 10px;
+    user-select: none;
+}
 .cell {
     aspect-ratio: 1 / 1;
     display: flex;

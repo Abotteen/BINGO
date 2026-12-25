@@ -43,7 +43,17 @@ function toggleMute() {
 
 function createInteractiveGrid() {
     gridElement.innerHTML = '';
+    const letters = ['B', 'I', 'N', 'G', 'O'];
+
     for (let i = 1; i <= 75; i++) {
+        // Insert B, I, N, G, O at the start of each 15-number row
+        if ((i - 1) % 15 === 0) {
+            const header = document.createElement('div');
+            header.className = 'row-header';
+            header.textContent = letters[(i - 1) / 15];
+            gridElement.appendChild(header);
+        }
+
         const div = document.createElement('div');
         div.className = 'cell';
         div.textContent = i;

@@ -35,7 +35,8 @@ const PATTERNS = {
         [3,4,8,9, 15,16,20,21],   // Top-Right & Bottom-Left
         [3,4,8,9, 18,19,23,24],   // Top-Right & Bottom-Right
         [15,16,20,21, 18,19,23,24] // Bottom-Left & Bottom-Right
-    ]
+    ],
+    'b-and-o': [[0,5,10,15,20, 4,9,14,19,24]] // B column & O column
 };
 
 function createPreviewCard() {
